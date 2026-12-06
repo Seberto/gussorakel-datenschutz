@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bleigießen-Orakel – Datenschutz</title>
+<style>
+/* VOICE: ruhig, klar, vertrauenswürdig – ein gut gesetztes Merkblatt im Look der App
+   IDEA: die Orakelkarte aus der App, Cloud Dancer mit einem Hauch Aqua
+   PICTURE: ein Löffel, aus dem ein Tropfen in eine Wasserschale fällt, umringt von kleinen Sternen
+   COLOUR and TYPE: Cloud Dancer #F0EEE9, Aqua Splash #85CED1, Petrol #246C70, Tinte #1C2426; Systemschrift wie in der App
+   LAYOUT: helles Kopfband mit Bild, Kurzfassung als Karte, eine Textspalte mit Abschnitten */
+:root{color-scheme:light dark;--bg:light-dark(#F0EEE9,#122426);--band:light-dark(#E2EFEE,#183236);--ink:light-dark(#1C2426,#EEF3F2);--mute:light-dark(#4B5658,#B7C6C6);--petrol:light-dark(#246C70,#85CED1);--aqua:#85CED1;--flaeche:light-dark(rgba(133,206,209,.3),rgba(133,206,209,.14));--line:light-dark(#D3DEDD,#2A4547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance}
+a{color:var(--petrol);text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.kopf{background:linear-gradient(var(--bg),var(--band));padding:clamp(32px,6vw,72px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.kopf .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:24px;align-items:center}
+.kopf h1{font-size:clamp(32px,5vw,46px);margin:0 0 12px;color:var(--petrol)}
+.kopf p{margin:0;color:var(--ink);font-size:18px}
+.kopf svg{width:140px;height:140px}
+@media(max-width:600px){.kopf .in{grid-template-columns:1fr}.kopf svg{width:96px;height:96px;order:-1}}
+</style>
+<header class="kopf">
+  <div class="in">
+    <div>
+      <h1>Datenschutz im Bleigießen-Orakel</h1>
+      <p>Kurz gesagt: Die App sammelt nichts. Alles, was du eingibst, bleibt auf deinem iPhone.</p>
+    </div>
+    <svg viewBox="0 0 140 140" aria-hidden="true">
+      <circle cx="70" cy="70" r="66" fill="var(--flaeche)"/>
+      <g fill="var(--petrol)">
+        <path d="M24 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+        <path d="M112 24l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/>
+        <path d="M118 74l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/>
+      </g>
+      <path d="M38 42c10-6 22-6 30 1l18 4" fill="none" stroke="var(--petrol)" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="34" cy="44" rx="11" ry="7" fill="var(--petrol)"/>
+      <path d="M86 56c0 0-7 9-7 14a7 7 0 0 0 14 0c0-5-7-14-7-14z" fill="var(--aqua)" stroke="var(--petrol)" stroke-width="2"/>
+      <path d="M36 92h68c-2 16-16 26-34 26s-32-10-34-26z" fill="var(--petrol)"/>
+      <ellipse cx="70" cy="92" rx="34" ry="7" fill="var(--aqua)"/>
+      <path d="M58 92c4-3 8-3 12 0s8 3 12 0" fill="none" stroke="var(--petrol)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px) 64px}
+.kurz{background:var(--flaeche);border-radius:18px;padding:18px 22px;margin:0 0 40px}
+.kurz strong{color:var(--petrol)}
+.kurz ul{margin:8px 0 0;padding-inline-start:20px}
+main h2{font-size:clamp(22px,3vw,26px);margin:40px 0 10px;color:var(--petrol)}
+main p,main li{max-width:68ch}
+.fuss{color:var(--mute);font-size:15px;border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
+</style>
+<main>
+  <section class="kurz">
+    <strong>Das Wichtigste</strong>
+    <ul>
+      <li>Kein Konto, keine Anmeldung, keine Werbung.</li>
+      <li>Kein Tracking, keine Analyse-Werkzeuge, keine Verbindung zu Servern.</li>
+      <li>Deine Eingaben werden nur auf deinem Gerät gespeichert und nie an uns oder Dritte übertragen.</li>
+    </ul>
+  </section>
+
+  <h2>Wer ist verantwortlich?</h2>
+  <p>Sebastian Ebert, Berlin<br>E-Mail: <a id="mail" href="mailto:sebastian.f.ebert@gmail.com">sebastian.f.ebert@gmail.com</a></p>
+
+  <h2>Was die App verarbeitet</h2>
+  <p>Damit das Orakel deuten kann, gibst du Folgendes ein: den Ort, an dem ihr gießt, Vornamen und auf Wunsch das Alter der Personen in der Runde, auf Wunsch ein Sternzeichen, die erkannte Gussform und, wenn du ab 18 beim Bonusspiel mitmachst, deine Antworten auf die drei Bonusfragen. Gespeicherte Deutungen und deine Bewertung („eingetroffen“ oder nicht) kommen dazu. Das Alter selbst speichert die App nicht; bei gespeicherten Bonusantworten merkt sie sich nur, ob die Person volljährig war.</p>
+  <p>Diese Daten nutzt die App nur, um die Deutungen zu erzeugen und dir im nächsten Jahr zu zeigen, was das Orakel vorhergesagt hat. Sie liegen ausschließlich im Speicher der App auf deinem iPhone. Wir als Entwickler sehen sie nie.</p>
+
+  <h2>Namen anderer Personen</h2>
+  <p>In der Gruppenrunde trägst du auch die Vornamen und das Alter anderer ein. Bitte nur mit deren Einverständnis. Auch diese Angaben bleiben auf deinem Gerät.</p>
+
+  <h2>Mitteilungen</h2>
+  <p>Wenn du eine Deutung speicherst, fragt die App, ob sie dich am 31. Dezember des nächsten Jahres erinnern darf. Diese Mitteilung plant dein iPhone selbst, ohne Server. Die Erlaubnis kannst du jederzeit in den iOS-Einstellungen unter Mitteilungen widerrufen.</p>
+
+  <h2>Fotos und Teilen</h2>
+  <p>Die App greift nicht auf deine Fotos zu. Nur wenn du eine Orakelkarte selbst als Bild sicherst, fragt iOS nach der Erlaubnis, ein Bild hinzuzufügen. Teilst du eine Karte, etwa per Messenger, geschieht das über die Teilen-Funktion von iOS und nur auf deinen Wunsch. Für den gewählten Dienst gelten dann dessen Datenschutzregeln.</p>
+
+  <h2>Löschen</h2>
+  <p>Einzelne Deutungen und Bonusantworten kannst du in der App löschen, in den Einstellungen auch alles auf einmal. Löschst du die App, sind alle ihre Daten vom Gerät entfernt.</p>
+
+  <h2>App Store</h2>
+  <p>Du lädst die App über den App Store von Apple. Dabei verarbeitet Apple Daten nach seiner eigenen <a href="https://www.apple.com/de/legal/privacy/">Datenschutzrichtlinie</a>. Darauf haben wir keinen Einfluss und erhalten keine persönlichen Daten von dir.</p>
+
+  <h2>Deine Rechte</h2>
+  <p>Nach der Datenschutz-Grundverordnung hast du unter anderem das Recht auf Auskunft, Berichtigung und Löschung. Da bei uns keine Daten über dich vorliegen, gibt es in der Regel nichts zu beauskunften. Du kannst dich bei Fragen an die oben genannte Adresse wenden oder bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
+
+  <p class="fuss">Stand: Dezember 2026 · Gussorakel</p>
+</main>
+
+</body>
+</html>
