@@ -4,66 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bleigießen-Orakel – Datenschutz</title>
+<link rel="icon" href="logo.png">
 <style>
-/* VOICE: ruhig, klar, vertrauenswürdig – ein gut gesetztes Merkblatt im Look der App
-   IDEA: die Orakelkarte aus der App, Cloud Dancer mit einem Hauch Aqua
-   PICTURE: ein Löffel, aus dem ein Tropfen in eine Wasserschale fällt, umringt von kleinen Sternen
-   COLOUR and TYPE: Cloud Dancer #F0EEE9, Aqua Splash #85CED1, Petrol #246C70, Tinte #1C2426; Systemschrift wie in der App
-   LAYOUT: helles Kopfband mit Bild, Kurzfassung als Karte, eine Textspalte mit Abschnitten */
-:root{color-scheme:light dark;--bg:light-dark(#F0EEE9,#122426);--band:light-dark(#E2EFEE,#183236);--ink:light-dark(#1C2426,#EEF3F2);--mute:light-dark(#4B5658,#B7C6C6);--petrol:light-dark(#246C70,#85CED1);--aqua:#85CED1;--flaeche:light-dark(rgba(133,206,209,.3),rgba(133,206,209,.14));--line:light-dark(#D3DEDD,#2A4547)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Look der App ab 1.1 (Runde 5): heller Grund, weiße Flächen mit weichen Schatten,
+   runde Systemschrift, Petrol als Schrift-Akzent, Sterne in Koralle, Aqua und Violett. Kein Gold. */
+:root{
+  --grund:#F0EEE9; --grund-oben:#F3F1EC; --flaeche:#FFFFFF;
+  --tinte:#1C2426; --leise:#5A6466; --petrol:#246C70; --aqua:#85CED1;
+  --koralle:#F2705E; --violett:#8B7FD6; --linie:#E3E0D8;
+  --rund:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Nunito","Helvetica Neue",system-ui,sans-serif;
+  --schatten:0 1px 1px rgba(28,36,38,.05),0 8px 24px rgba(28,36,38,.06);
+  color-scheme:light;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance}
-a{color:var(--petrol);text-underline-offset:3px}
+body{margin:0;background:linear-gradient(var(--grund-oben),var(--grund) 420px);color:var(--tinte);
+  font:17px/1.6 var(--rund);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{line-height:1.12;text-wrap:balance;font-weight:800}
+a{color:var(--petrol);font-weight:600;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.kopf{position:relative;padding:clamp(40px,7vw,80px) max(5vw,20px) 28px;text-align:center}
+.kopf .logo{width:112px;height:112px;border-radius:50%;box-shadow:var(--schatten);display:block;margin:0 auto 22px}
+.kopf .ueber{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--koralle)}
+.kopf h1{font-size:clamp(32px,6vw,46px);margin:0 auto 14px;max-width:16ch}
+.kopf p{margin:0 auto;max-width:34ch;font-size:19px;color:var(--leise)}
+.sterne{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sterne svg{position:absolute}
+
+main{max-width:720px;margin:0 auto;padding:12px max(5vw,20px) 64px}
+.karte{background:var(--flaeche);border-radius:24px;box-shadow:var(--schatten);padding:22px 24px;margin:0 0 16px}
+.kurz{border:2px solid var(--aqua)}
+.kurz h2{color:var(--petrol)}
+.kurz ul{list-style:none;margin:10px 0 0;padding:0}
+.kurz li{position:relative;padding-left:30px;margin:8px 0}
+.kurz li::before{content:"";position:absolute;left:0;top:.38em;width:18px;height:18px;border-radius:50%;
+  background:var(--aqua) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.6' fill='none' stroke='%23246C70' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+main h2{font-size:21px;margin:0 0 8px;color:var(--petrol)}
+main p{margin:0 0 10px}
+main p:last-child{margin-bottom:0}
+.fuss{text-align:center;color:var(--leise);font-size:15px;margin-top:32px}
+.fuss span{color:var(--violett)}
 </style>
 </head>
 <body>
 
-<style>
-.kopf{background:linear-gradient(var(--bg),var(--band));padding:clamp(32px,6vw,72px) max(5vw,16px);border-bottom:1px solid var(--line)}
-.kopf .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:24px;align-items:center}
-.kopf h1{font-size:clamp(32px,5vw,46px);margin:0 0 12px;color:var(--petrol)}
-.kopf p{margin:0;color:var(--ink);font-size:18px}
-.kopf svg{width:140px;height:140px}
-@media(max-width:600px){.kopf .in{grid-template-columns:1fr}.kopf svg{width:96px;height:96px;order:-1}}
-</style>
 <header class="kopf">
-  <div class="in">
-    <div>
-      <h1>Datenschutz im Bleigießen-Orakel</h1>
-      <p>Kurz gesagt: Die App sammelt nichts. Alles, was du eingibst, bleibt auf deinem iPhone.</p>
-    </div>
-    <svg viewBox="0 0 140 140" aria-hidden="true">
-      <circle cx="70" cy="70" r="66" fill="var(--flaeche)"/>
-      <g fill="var(--petrol)">
-        <path d="M24 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
-        <path d="M112 24l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/>
-        <path d="M118 74l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/>
-      </g>
-      <path d="M38 42c10-6 22-6 30 1l18 4" fill="none" stroke="var(--petrol)" stroke-width="5" stroke-linecap="round"/>
-      <ellipse cx="34" cy="44" rx="11" ry="7" fill="var(--petrol)"/>
-      <path d="M86 56c0 0-7 9-7 14a7 7 0 0 0 14 0c0-5-7-14-7-14z" fill="var(--aqua)" stroke="var(--petrol)" stroke-width="2"/>
-      <path d="M36 92h68c-2 16-16 26-34 26s-32-10-34-26z" fill="var(--petrol)"/>
-      <ellipse cx="70" cy="92" rx="34" ry="7" fill="var(--aqua)"/>
-      <path d="M58 92c4-3 8-3 12 0s8 3 12 0" fill="none" stroke="var(--petrol)" stroke-width="2" stroke-linecap="round"/>
-    </svg>
+  <div class="sterne" aria-hidden="true">
+    <svg style="left:9%;top:22%" width="22" height="22" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#F2705E"/></svg>
+    <svg style="left:5%;top:44%" width="12" height="12" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#85CED1"/></svg>
+    <svg style="right:11%;top:18%" width="16" height="16" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#8B7FD6"/></svg>
+    <svg style="right:5%;top:36%" width="24" height="24" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#85CED1"/></svg>
+    <svg style="right:6%;top:70%" width="10" height="10" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#F2705E"/></svg>
   </div>
+  <img class="logo" src="logo.png" alt="">
+  <p class="ueber">Datenschutz</p>
+  <h1>Das Orakel behält alles für sich</h1>
+  <p>Die App sammelt nichts. Alles, was du eingibst, bleibt auf deinem iPhone.</p>
 </header>
 
-<style>
-main{max-width:760px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px) 64px}
-.kurz{background:var(--flaeche);border-radius:18px;padding:18px 22px;margin:0 0 40px}
-.kurz strong{color:var(--petrol)}
-.kurz ul{margin:8px 0 0;padding-inline-start:20px}
-main h2{font-size:clamp(22px,3vw,26px);margin:40px 0 10px;color:var(--petrol)}
-main p,main li{max-width:68ch}
-.fuss{color:var(--mute);font-size:15px;border-top:1px solid var(--line);margin-top:48px;padding-top:16px}
-</style>
 <main>
-  <section class="kurz">
-    <strong>Das Wichtigste</strong>
+  <section class="karte kurz">
+    <h2>Das Wichtigste</h2>
     <ul>
       <li>Kein Konto, keine Anmeldung, keine Werbung.</li>
       <li>Kein Tracking, keine Analyse-Werkzeuge, keine Verbindung zu Servern.</li>
@@ -71,32 +72,58 @@ main p,main li{max-width:68ch}
     </ul>
   </section>
 
-  <h2>Wer ist verantwortlich?</h2>
-  <p>Sebastian Ebert, Berlin<br>E-Mail: <a id="mail" href="mailto:sebastian.f.ebert@gmail.com">sebastian.f.ebert@gmail.com</a></p>
+  <section class="karte">
+    <h2>Wer ist verantwortlich?</h2>
+    <p>Sebastian Ebert, Berlin<br>E-Mail: <a href="mailto:sebastian.f.ebert@gmail.com">sebastian.f.ebert@gmail.com</a></p>
+  </section>
 
-  <h2>Was die App verarbeitet</h2>
-  <p>Damit das Orakel deuten kann, gibst du Folgendes ein: den Ort, an dem ihr gießt, Vornamen und auf Wunsch das Alter der Personen in der Runde, auf Wunsch ein Sternzeichen, die erkannte Gussform und, wenn du ab 18 beim Bonusspiel mitmachst, deine Antworten auf die drei Bonusfragen. Gespeicherte Deutungen und deine Bewertung („eingetroffen“ oder nicht) kommen dazu. Das Alter selbst speichert die App nicht; bei gespeicherten Bonusantworten merkt sie sich nur, ob die Person volljährig war.</p>
-  <p>Diese Daten nutzt die App nur, um die Deutungen zu erzeugen und dir im nächsten Jahr zu zeigen, was das Orakel vorhergesagt hat. Sie liegen ausschließlich im Speicher der App auf deinem iPhone. Wir als Entwickler sehen sie nie.</p>
+  <section class="karte">
+    <h2>Was die App verarbeitet</h2>
+    <p>Damit das Orakel deuten kann, gibst du Folgendes ein: den Ort, an dem ihr gießt, Vornamen und auf Wunsch das Alter der Personen in der Runde, auf Wunsch ein Sternzeichen und die erkannte Gussform. Spielt ihr als „Gute Freunde“, kommen ab 18 auf Wunsch die Antworten auf die drei Bonusfragen dazu. Spielt ihr als „Familie &amp; Kollegen“, auf Wunsch die Antwort auf die Frage „Was weiß hier niemand über dich?“. Gespeicherte Deutungen und deine Bewertung („eingetroffen“ oder nicht) kommen dazu. In gespeicherten Deutungen steht das Alter nicht; bei gespeicherten Bonusantworten merkt sich die App nur, ob die Person volljährig war. Gießt du allein, merkt sich die App deinen Namen, dein Alter und dein Sternzeichen für das nächste Mal, ebenfalls nur auf diesem Gerät.</p>
+    <p>Diese Daten nutzt die App nur, um die Deutungen zu erzeugen und dir im nächsten Jahr zu zeigen, was das Orakel vorhergesagt hat. Sie liegen ausschließlich im Speicher der App auf deinem iPhone. Wir als Entwickler sehen sie nie.</p>
+  </section>
 
-  <h2>Namen anderer Personen</h2>
-  <p>In der Gruppenrunde trägst du auch die Vornamen und das Alter anderer ein. Bitte nur mit deren Einverständnis. Auch diese Angaben bleiben auf deinem Gerät.</p>
+  <section class="karte">
+    <h2>Laufende Runde</h2>
+    <p>Während einer Gießrunde sichert die App den Zwischenstand (Namen, Alter, Formen und die Antworten auf die geheime Frage) auf deinem iPhone, damit nichts verloren geht, wenn die App kurz geschlossen wird. Diese Sicherung wird gelöscht, sobald ihr die Runde verlasst, spätestens nach 12 Stunden. Die Antworten auf die geheime Frage stehen nur dort und werden nie dauerhaft gespeichert.</p>
+  </section>
 
-  <h2>Mitteilungen</h2>
-  <p>Wenn du eine Deutung speicherst, fragt die App, ob sie dich am 31. Dezember des nächsten Jahres erinnern darf. Diese Mitteilung plant dein iPhone selbst, ohne Server. Die Erlaubnis kannst du jederzeit in den iOS-Einstellungen unter Mitteilungen widerrufen.</p>
+  <section class="karte">
+    <h2>Namen anderer Personen</h2>
+    <p>In der Gruppenrunde trägst du auch die Vornamen und das Alter anderer ein. Bitte nur mit deren Einverständnis. Auch diese Angaben bleiben auf deinem Gerät.</p>
+  </section>
 
-  <h2>Fotos und Teilen</h2>
-  <p>Die App greift nicht auf deine Fotos zu. Nur wenn du eine Orakelkarte selbst als Bild sicherst, fragt iOS nach der Erlaubnis, ein Bild hinzuzufügen. Teilst du eine Karte, etwa per Messenger, geschieht das über die Teilen-Funktion von iOS und nur auf deinen Wunsch. Für den gewählten Dienst gelten dann dessen Datenschutzregeln.</p>
+  <section class="karte">
+    <h2>Mitteilungen</h2>
+    <p>Wenn du eine Deutung speicherst, fragt die App, ob sie dich am 31. Dezember des nächsten Jahres erinnern darf. Diese Mitteilung plant dein iPhone selbst, ohne Server. Die Erlaubnis kannst du jederzeit in den iOS-Einstellungen unter Mitteilungen widerrufen.</p>
+  </section>
 
-  <h2>Löschen</h2>
-  <p>Einzelne Deutungen und Bonusantworten kannst du in der App löschen, in den Einstellungen auch alles auf einmal. Löschst du die App, sind alle ihre Daten vom Gerät entfernt.</p>
+  <section class="karte">
+    <h2>Fotos und Teilen</h2>
+    <p>Die App greift nicht auf deine Fotos zu. Nur wenn du eine Orakelkarte selbst als Bild sicherst, fragt iOS nach der Erlaubnis, ein Bild hinzuzufügen. Teilst du eine Karte, etwa per Messenger, geschieht das über die Teilen-Funktion von iOS und nur auf deinen Wunsch. Für den gewählten Dienst gelten dann dessen Datenschutzregeln.</p>
+  </section>
 
-  <h2>App Store</h2>
-  <p>Du lädst die App über den App Store von Apple. Dabei verarbeitet Apple Daten nach seiner eigenen <a href="https://www.apple.com/de/legal/privacy/">Datenschutzrichtlinie</a>. Darauf haben wir keinen Einfluss und erhalten keine persönlichen Daten von dir.</p>
+  <section class="karte">
+    <h2>Bewertung im App Store</h2>
+    <p>Nach einer gespeicherten Runde kann die App höchstens einmal pro Version fragen, ob du sie bewerten möchtest. Dieses Fenster stammt von Apple; was du dort angibst, verarbeitet Apple. Wir erfahren nur, was öffentlich im App Store steht.</p>
+  </section>
 
-  <h2>Deine Rechte</h2>
-  <p>Nach der Datenschutz-Grundverordnung hast du unter anderem das Recht auf Auskunft, Berichtigung und Löschung. Da bei uns keine Daten über dich vorliegen, gibt es in der Regel nichts zu beauskunften. Du kannst dich bei Fragen an die oben genannte Adresse wenden oder bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
+  <section class="karte">
+    <h2>Löschen</h2>
+    <p>Einzelne Deutungen und Bonusantworten kannst du in der App löschen, in den Einstellungen auch alles auf einmal. Löschst du die App, sind alle ihre Daten vom Gerät entfernt.</p>
+  </section>
 
-  <p class="fuss">Stand: Dezember 2026 · Gussorakel</p>
+  <section class="karte">
+    <h2>App Store</h2>
+    <p>Du lädst die App über den App Store von Apple. Dabei verarbeitet Apple Daten nach seiner eigenen <a href="https://www.apple.com/de/legal/privacy/">Datenschutzrichtlinie</a>. Darauf haben wir keinen Einfluss und erhalten keine persönlichen Daten von dir.</p>
+  </section>
+
+  <section class="karte">
+    <h2>Deine Rechte</h2>
+    <p>Nach der Datenschutz-Grundverordnung hast du unter anderem das Recht auf Auskunft, Berichtigung und Löschung. Da bei uns keine Daten über dich vorliegen, gibt es in der Regel nichts zu beauskunften. Du kannst dich bei Fragen an die oben genannte Adresse wenden oder bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
+  </section>
+
+  <p class="fuss">Stand: Dezember 2026 · <span>Gussorakel</span></p>
 </main>
 
 </body>
